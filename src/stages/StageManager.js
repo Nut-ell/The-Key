@@ -117,11 +117,13 @@ export class StageManager {
 
     this._t = 0;
     this._busy = false;
+    this._game.input.activate();     // re-acquire pointer lock for the new stage
   }
 
   stageClear(index) {
     if (this._busy) return;
     this._busy = true;
+    this._game.input.deactivate();   // release pointer lock so button is clickable
     this._game.stageCard.showClear(this._def, () => {
       this._busy = false;
       this.loadStage(index + 1);
