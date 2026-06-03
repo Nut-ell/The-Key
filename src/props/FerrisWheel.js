@@ -40,14 +40,16 @@ export function FerrisWheel({ x = 0, z = -40, scale = 1.0, broken = false, gondo
   group.position.set(x, R + (broken ? -0.8 : 0), z);
   group.rotation.z = broken ? 0.04 : 0;
 
-  return {
+  const prop = {
     group,
     gondolas,
     colliders: [{ cx: x, cz: z, hw: 1.5 * scale, hd: 1.5 * scale }],
     interactables: [],
     flickers: [],
+    speed: broken ? 0.008 : 0.015,   // writable — caller can change after power-on
     update(dt) {
-      group.rotation.z += dt * (broken ? 0.008 : 0.015);
+      group.rotation.z += dt * prop.speed;
     },
   };
+  return prop;
 }

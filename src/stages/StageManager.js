@@ -131,10 +131,11 @@ export class StageManager {
   }
 
   _unload() {
-    // Remove everything except the camera from the scene
+    // Remove everything except the camera (+ its flashlight children) from the scene
+    const camera = this._game.camera;
     const toRemove = [];
     this._game.scene.traverse(obj => {
-      if (obj !== this._game.scene && obj.parent === this._game.scene) {
+      if (obj !== this._game.scene && obj !== camera && obj.parent === this._game.scene) {
         toRemove.push(obj);
       }
     });
